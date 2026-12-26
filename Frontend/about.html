@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | CodeNest</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .stat-card {
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+        }
+
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 9999;
+        }
+
+        .popup-overlay.show {
+            display: flex;
+        }
+
+        .popup-box {
+            background: white;
+            color: #222;
+            width: 100%;
+            max-width: 450px;
+            padding: 35px 25px;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+            animation: popupOpen 0.25s ease;
+        }
+
+        .popup-box h2 {
+            margin-bottom: 15px;
+        }
+
+        .popup-box p {
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 8px;
+            right: 14px;
+            border: none;
+            background: transparent;
+            font-size: 30px;
+            cursor: pointer;
+            color: #222;
+        }
+
+        @keyframes popupOpen {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-code"></i> CodeNest
+            </a>
+
+            <button class="menu-btn" id="menuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a class="active" href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact</a>
+                <a href="projects.html" class="nav-button">Get Started</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- About Hero -->
+        <section class="about-hero">
+            <div>
+                <p class="eyebrow">About Us</p>
+
+                <h1>
+                    We're on a Mission<br>
+                    to Build <span>Better Developers</span>
+                </h1>
+
+                <p class="about-description">
+                    CodeNest is a simple and friendly platform for
+                    anyone who wants to learn web development.
+                    Whether you are a beginner or want to improve
+                    your skills, we are here to help you.
+                </p>
+
+                <a href="projects.html" class="btn">
+                    Explore Projects
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="about-art">
+                <i class="fa-solid fa-laptop-code"></i>
+                <p>Learn<br>Practice<br>Grow ♡</p>
+            </div>
+        </section>
+
+        <!-- Clickable Statistics -->
+        <section class="stats">
+
+            <div class="stat-card" data-popup="learners" tabindex="0"
+                 role="button" aria-label="Learn about Happy Learners">
+                <i class="fa-solid fa-users"></i>
+                <h2>100+</h2>
+                <p>Happy Learners</p>
+            </div>
+
+            <div class="stat-card" data-popup="projects" tabindex="0"
+                 role="button" aria-label="Learn about Practice Projects">
+                <i class="fa-solid fa-cubes"></i>
+                <h2>50+</h2>
+                <p>Practice Projects</p>
+            </div>
+
+            <div class="stat-card" data-popup="support" tabindex="0"
+                 role="button" aria-label="Learn about Learning Support">
+                <i class="fa-solid fa-heart"></i>
+                <h2>100%</h2>
+                <p>Learning Support</p>
+            </div>
+
+        </section>
+
+        <!-- Why Choose CodeNest -->
+        <section class="why-section">
+            <div>
+                <p class="eyebrow">Why Choose CodeNest?</p>
+                <h2>Learning Made Simple</h2>
+
+                <ul class="check-list">
+                    <li><i class="fa-solid fa-check"></i> Beginner-friendly lessons</li>
+                    <li><i class="fa-solid fa-check"></i> Step-by-step guidance</li>
+                    <li><i class="fa-solid fa-check"></i> Practical projects</li>
+                    <li><i class="fa-solid fa-check"></i> Simple learning resources</li>
+                </ul>
+            </div>
+
+            <div class="about-code">
+                <p><span>let</span> skills = [];</p>
+                <p><span>while</span> (learning) {</p>
+                <p class="indent">skills.push("new skill");</p>
+                <p>}</p>
+                <p class="comment">// Every step counts!</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Information Popup -->
+    <div class="popup-overlay" id="infoPopup">
+        <div class="popup-box" role="dialog"
+             aria-modal="true" aria-labelledby="popupTitle">
+
+            <button class="popup-close" id="closePopup"
+                    aria-label="Close popup">&times;</button>
+
+            <h2 id="popupTitle">Welcome to CodeNest</h2>
+            <p id="popupText"></p>
+
+            <a href="projects.html" id="popupLink" class="btn">
+                Explore Projects
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-code"></i> CodeNest
+        </a>
+
+        <p>Learn today. Build tomorrow.</p>
+
+        <div class="social-links">
+            <a href="https://github.com/YOUR-USERNAME"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i>
+            </a>
+
+            <a href="contact.html">
+                <i class="fa-regular fa-envelope"></i>
+            </a>
+        </div>
+
+        <p class="copyright">
+            © <span class="year"></span> CodeNest. All rights reserved.
+        </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="JS/main.js"></script>
+    <script src="JS/about-popup.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects | CodeNest</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-code"></i> CodeNest
+            </a>
+
+            <button class="menu-btn" id="menuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a class="active" href="projects.html">Projects</a>
+                <a href="contact.html">Contact</a>
+                <a href="projects.html" class="nav-button">Get Started</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- Projects Section -->
+    <section class="projects-section">
+
+        <h1>My Projects</h1>
+        <p>Here are some projects I have worked on.</p>
+
+        <!-- Filter Buttons -->
+        <div class="project-filters">
+
+            <button class="filter-btn active" data-filter="all">
+                All
+            </button>
+
+            <button class="filter-btn" data-filter="web">
+                Web Design
+            </button>
+
+            <button class="filter-btn" data-filter="javascript">
+                JavaScript
+            </button>
+
+            <button class="filter-btn" data-filter="other">
+                Other
+            </button>
+
+        </div>
+
+        <!-- Project Cards -->
+        <div class="projects-container">
+
+            <!-- Personal Portfolio -->
+            <div class="project-card" data-category="web">
+                <h3>Personal Portfolio</h3>
+                <p>
+                    A simple website to introduce myself and show my skills.
+                </p>
+                <a href="project-details.html?project=portfolio">
+                    View Project
+                </a>
+            </div>
+
+            <!-- Currency Converter -->
+            <div class="project-card" data-category="javascript">
+                <h3>Currency Converter</h3>
+                <p>
+                    A currency converter made with HTML, CSS and JavaScript.
+                </p>
+                <a href="project-details.html?project=currency">
+                    View Project
+                </a>
+            </div>
+
+            <!-- Computer Institute Website -->
+            <div class="project-card" data-category="web">
+                <h3>Computer Institute Website</h3>
+                <p>
+                    A website to show institute information and courses.
+                </p>
+                <a href="project-details.html?project=institute">
+                    View Project
+                </a>
+            </div>
+
+            <!-- Quiz Website -->
+            <div class="project-card" data-category="javascript">
+                <h3>Quiz Website</h3>
+                <p>
+                    A quiz website where users can answer questions.
+                </p>
+                <a href="project-details.html?project=quiz">
+                    View Project
+                </a>
+            </div>
+
+            <!-- SB Handmade -->
+            <div class="project-card" data-category="other">
+                <h3>SB Handmade</h3>
+                <p>
+                    An online store concept for handmade products.
+                </p>
+                <a href="project-details.html?project=handmade">
+                    View Project
+                </a>
+            </div>
+
+            <!-- Todo App -->
+            <div class="project-card" data-category="other">
+                <h3>Todo App</h3>
+                <p>
+                    A simple application to manage daily tasks.
+                </p>
+                <a href="project-details.html?project=todo">
+                    View Project
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            © <span class="year"></span> CodeNest. All rights reserved.
+        </p>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="JS/main.js"></script>
+    <script src="JS/projects.js"></script>
+
+</body>
+</html>
